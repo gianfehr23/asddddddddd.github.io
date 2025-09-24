@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Higher Notes - Completa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); }
+        .btn-primary { background: linear-gradient(135deg, #1DB954 0%, #FF0000 100%); }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Componente principal con todas las interfaces
+        function App() {
+            const [currentView, setCurrentView] = useState('home');
+            const [user, setUser] = useState(null);
+            const [darkMode, setDarkMode] = useState(false);
+
+            // Datos de ejemplo
+            const leaderboardData = [
+                { id: 1, name: "Gian", score: 2450, avatar: "🎵", country: "AR" },
+                { id: 2, name: "Alex", score: 2200, avatar: "🎸", country: "MX" },
+                { id: 3, name: "Sofia", score: 1980, avatar: "🎤", country: "ES" },
+                { id: 4, name: "Carlos", score: 1750, avatar: "🥁", country: "CO" },
+                { id: 5, name: "Ana", score: 1650, avatar: "🎹", country: "PE" }
+            ];
+
+            const achievements = [
+                { id: 1, name: "Primera Victoria", description: "Gana tu primer juego", icon: "🏆", unlocked: true },
+                { id: 2, name: "Racha de 5", description: "Consigue 5 respuestas correctas seguidas", icon: "🔥", unlocked: true },
+                { id: 3, name: "Experto en Spotify", description: "Gana 10 juegos de Spotify", icon: "🎵", unlocked: false },
+                { id: 4, name: "Rey de YouTube", description: "Gana 10 juegos de YouTube", icon: "📺", unlocked: false }
+            ];
+
+            // Componente Home
+            const Home = () => (
+                <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white">
+                    <header className="p-6 glass">
+                        <div className="flex justify-between items-center">
+                            <div className="flex items-center gap-3">
+                                <div className="w-10 h-10 btn-primary rounded-lg flex items-center justify-center">
+                                    <span className="font-bold">TH</span>
+                                </div>
+                                <h1 className="text-2xl font-bold">The Higher Notes</h1>
+                            </div>
+                            <div className="flex gap-4">
+                                <button onClick={() => setCurrentView('leaderboard')} className="px-4 py-2 glass rounded-lg hover:bg-white/20">
+                                    🏆 Ranking
+                                </button>
+                                <button onClick={() => setCurrentView('achievements')} className="px-4 py-2 glass rounded-lg hover:bg-white/20">
+                                    ⭐ Logros
+                                </button>
+                                <button onClick={() => setCurrentView('profile')} className="px-4 py-2 glass rounded-lg hover:bg-white/20">
+                                    👤 Perfil
+                                </button>
+                                <button onClick={() => setDarkMode(!darkMode)} className="px-4 py-2 glass rounded-lg hover:bg-white/20">
+                                    {darkMode ? '☀️' : '🌙'}
+                                </button>
+                            </div>
+                        </div>
+                    </header>
+
+                    <main className="p-8">
+                        <div className="text-center mb-12">
+                            <h2 className="text-6xl font-bold mb-4 bg-gradient-to-r from-green-400 to-red-500 bg-clip-text text-transparent">
+                                The Higher Notes
+                            </h2>
+                            <p className="text-xl text-gray-300">GAMES EDITION</p>
+                        </div>
+
+                        <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                            <div className="glass p-6 rounded-2xl hover:scale-105 transition-transform cursor-pointer">
+                                <div className="text-center">
+                                    <div className="w-20 h-20 mx-auto mb-4 rounded-full overflow-hidden">
+                                        <img src="https://media.glamour.mx/photos/67a02291b30290c5da5f2ef8/16:9/w_2560%2Cc_limit/Billie-Eilish-presentaci%25C3%25B3n-grammys-2025jpg.jpg" 
+                                             alt="Spotify" className="w-full h-full object-cover" />
+                                    </div>
+                                    <h3 className="text-xl font-bold mb-2">SPOTIFY MONTHLY LISTENERS</h3>
+                                    <p className="text-gray-300 mb-4">Adivina qué artista tiene más oyentes mensuales</p>
+                                    <button className="w-full btn-primary py-3 rounded-lg font-semibold">
+                                        🎵 JUGAR AHORA
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div className="glass p-6 rounded-2xl hover:scale-105 transition-transform cursor-pointer">
+                                <div className="text-center">
+                                    <div className="w-20 h-20 mx-auto mb-4 rounded-full overflow-hidden">
+                                        <img src="https://cdn.hobbyconsolas.com/sites/navi.axelspringer.es/public/media/image/2024/12/mrbeast-4278377.jpg?tf=3840x" 
+                                             alt="YouTube" className="w-full h-full object-cover" />
+                                    </div>
+                                    <h3 className="text-xl font-bold mb-2">YOUTUBERS</h3>
+                                    <p className="text-gray-300 mb-4">Adivina quién tiene más suscriptores</p>
+                                    <button className="w-full btn-primary py-3 rounded-lg font-semibold">
+                                        📺 JUGAR AHORA
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="mt-16 text-center">
+                            <div className="glass p-8 rounded-2xl max-w-2xl mx-auto">
+                                <h3 className="text-2xl font-bold mb-4">🎮 Estadísticas Rápidas</h3>
+                                <div className="grid grid-cols-3 gap-6">
+                                    <div>
+                                        <div className="text-3xl font-bold text-green-400">1,247</div>
+                                        <div className="text-gray-400">Puntos Totales</div>
+                                    </div>
+                                    <div>
+                                        <div className="text-3xl font-bold text-red-400">23</div>
+                                        <div className="text-gray-400">Juegos Jugados</div>
+                                    </div>
+                                    <div>
+                                        <div className="text-3xl font-bold text-blue-400">15</div>
+                                        <div className="text-gray-400">Racha Máxima</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </main>
+                </div>
+            );
+
+            // Componente Leaderboard
+            const Leaderboard = () => (
+                <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white p-8">
+                    <div className="max-w-4xl mx-auto">
+                        <div className="flex justify-between items-center mb-8">
+                            <h1 className="text-4xl font-bold">🏆 Ranking Global</h1>
+                            <button onClick={() => setCurrentView('home')} className="px-6 py-3 glass rounded-lg">
+                                ← Volver
+                            </button>
+                        </div>
+
+                        <div className="glass p-6 rounded-2xl">
+                            <div className="flex gap-4 mb-6">
+                                <button className="px-4 py-2 btn-primary rounded-lg">Global</button>
+                                <button className="px-4 py-2 glass rounded-lg">Amigos</button>
+                                <button className="px-4 py-2 glass rounded-lg">País</button>
+                            </div>
+
+                            <div className="space-y-4">
+                                {leaderboardData.map((player, index) => (
+                                    <div key={player.id} className="flex items-center gap-4 p-4 glass rounded-lg">
+                                        <div className="text-2xl font-bold w-8">#{index + 1}</div>
+                                        <div className="text-2xl">{player.avatar}</div>
+                                        <div className="flex-1">
+                                            <div className="font-semibold">{player.name}</div>
+                                            <div className="text-gray-400">{player.country}</div>
+                                        </div>
+                                        <div className="text-right">
+                                            <div className="text-xl font-bold text-green-400">{player.score.toLocaleString()}</div>
+                                            <div className="text-gray-400">puntos</div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+
+            // Componente Achievements
+            const Achievements = () => (
+                <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white p-8">
+                    <div className="max-w-4xl mx-auto">
+                        <div className="flex justify-between items-center mb-8">
+                            <h1 className="text-4xl font-bold">⭐ Logros</h1>
+                            <button onClick={() => setCurrentView('home')} className="px-6 py-3 glass rounded-lg">
+                                ← Volver
+                            </button>
+                        </div>
+
+                        <div className="grid md:grid-cols-2 gap-6">
+                            {achievements.map(achievement => (
+                                <div key={achievement.id} className={`glass p-6 rounded-2xl ${achievement.unlocked ? 'border-green-500' : 'opacity-60'}`}>
+                                    <div className="flex items-center gap-4">
+                                        <div className="text-4xl">{achievement.icon}</div>
+                                        <div className="flex-1">
+                                            <h3 className="text-xl font-bold">{achievement.name}</h3>
+                                            <p className="text-gray-400">{achievement.description}</p>
+                                            <div className={`mt-2 px-3 py-1 rounded-full text-sm inline-block ${
+                                                achievement.unlocked ? 'bg-green-500/20 text-green-400' : 'bg-gray-500/20 text-gray-400'
+                                            }`}>
+                                                {achievement.unlocked ? '✓ Desbloqueado' : '🔒 Bloqueado'}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            );
+
+            // Componente Profile
+            const Profile = () => (
+                <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white p-8">
+                    <div className="max-w-4xl mx-auto">
+                        <div className="flex justify-between items-center mb-8">
+                            <h1 className="text-4xl font-bold">👤 Mi Perfil</h1>
+                            <button onClick={() => setCurrentView('home')} className="px-6 py-3 glass rounded-lg">
+                                ← Volver
+                            </button>
+                        </div>
+
+                        <div className="grid md:grid-cols-3 gap-6">
+                            <div className="glass p-6 rounded-2xl text-center">
+                                <div className="w-24 h-24 mx-auto mb-4 bg-gradient-to-r from-green-500 to-red-500 rounded-full flex items-center justify-center text-3xl">
+                                    🎵
+                                </div>
+                                <h2 className="text-2xl font-bold mb-2">Gian</h2>
+                                <p className="text-gray-400 mb-4">Nivel 15 • Argentina 🇦🇷</p>
+                                <button className="w-full btn-primary py-2 rounded-lg">Editar Perfil</button>
+                            </div>
+
+                            <div className="md:col-span-2 glass p-6 rounded-2xl">
+                                <h3 className="text-xl font-bold mb-4">📊 Estadísticas</h3>
+                                <div className="grid grid-cols-2 gap-4">
+                                    <div className="bg-green-500/20 p-4 rounded-lg">
+                                        <div className="text-2xl font-bold text-green-400">2,450</div>
+                                        <div className="text-gray-400">Puntuación Total</div>
+                                    </div>
+                                    <div className="bg-blue-500/20 p-4 rounded-lg">
+                                        <div className="text-2xl font-bold text-blue-400">23</div>
+                                        <div className="text-gray-400">Juegos Jugados</div>
+                                    </div>
+                                    <div className="bg-red-500/20 p-4 rounded-lg">
+                                        <div className="text-2xl font-bold text-red-400">18</div>
+                                        <div className="text-gray-400">Victorias</div>
+                                    </div>
+                                    <div className="bg-purple-500/20 p-4 rounded-lg">
+                                        <div className="text-2xl font-bold text-purple-400">78%</div>
+                                        <div className="text-gray-400">Precisión</div>
+                                    </div>
+                                </div>
+
+                                <div className="mt-6">
+                                    <h4 className="font-bold mb-3">🎮 Progreso por Modo</h4>
+                                    <div className="space-y-3">
+                                        <div>
+                                            <div className="flex justify-between mb-1">
+                                                <span>Spotify</span>
+                                                <span>12/15</span>
+                                            </div>
+                                            <div className="w-full bg-gray-700 rounded-full h-2">
+                                                <div className="bg-green-500 h-2 rounded-full" style={{width: '80%'}}></div>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div className="flex justify-between mb-1">
+                                                <span>YouTube</span>
+                                                <span>6/15</span>
+                                            </div>
+                                            <div className="w-full bg-gray-700 rounded-full h-2">
+                                                <div className="bg-red-500 h-2 rounded-full" style={{width: '40%'}}></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="mt-6 glass p-6 rounded-2xl">
+                            <h3 className="text-xl font-bold mb-4">⚙️ Configuración</h3>
+                            <div className="grid md:grid-cols-2 gap-4">
+                                <div className="flex justify-between items-center p-3 glass rounded-lg">
+                                    <span>Modo Oscuro</span>
+                                    <button onClick={() => setDarkMode(!darkMode)} className={`w-12 h-6 rounded-full ${darkMode ? 'bg-green-500' : 'bg-gray-600'} relative`}>
+                                        <div className={`w-5 h-5 bg-white rounded-full absolute top-0.5 transition-transform ${darkMode ? 'translate-x-6' : 'translate-x-0.5'}`}></div>
+                                    </button>
+                                </div>
+                                <div className="flex justify-between items-center p-3 glass rounded-lg">
+                                    <span>Sonidos</span>
+                                    <button className="w-12 h-6 bg-green-500 rounded-full relative">
+                                        <div className="w-5 h-5 bg-white rounded-full absolute top-0.5 translate-x-6"></div>
+                                    </button>
+                                </div>
+                                <div className="flex justify-between items-center p-3 glass rounded-lg">
+                                    <span>Notificaciones</span>
+                                    <button className="w-12 h-6 bg-green-500 rounded-full relative">
+                                        <div className="w-5 h-5 bg-white rounded-full absolute top-0.5 translate-x-6"></div>
+                                    </button>
+                                </div>
+                                <div className="flex justify-between items-center p-3 glass rounded-lg">
+                                    <span>Perfil Público</span>
+                                    <button className="w-12 h-6 bg-gray-600 rounded-full relative">
+                                        <div className="w-5 h-5 bg-white rounded-full absolute top-0.5 translate-x-0.5"></div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+
+            // Renderizar la vista actual
+            const renderCurrentView = () => {
+                switch(currentView) {
+                    case 'leaderboard': return <Leaderboard />;
+                    case 'achievements': return <Achievements />;
+                    case 'profile': return <Profile />;
+                    default: return <Home />;
+                }
+            };
+
+            return renderCurrentView();
+        }
+
+        // Renderizar la aplicación
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>

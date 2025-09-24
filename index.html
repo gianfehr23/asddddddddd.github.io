@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Higher Notes: Games Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Roboto:wght@100;300;400;500;700;900&display=swap">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Logo/Favicon Configuration -->
+    <link rel="icon" type="image/png" href="/images/higherrrr-logoooooo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/higherrrr-logoooooo.png">
+    <meta name="theme-color" content="#1DB954">
+    <meta name="application-name" content="The Higher Notes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="The Higher Notes">
+    
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <!-- Start Screen -->
+    <div id="start-screen" class="start-screen">
+        
+        <!-- User Section - Fixed position in top right -->
+        <div class="user-section">
+            <div id="user-display" class="user-display hidden">
+                <div class="user-info">
+                    <span id="username-display" class="username-display"></span>
+                    <span id="user-score-display" class="user-score-display">Score: 0</span>
+                </div>
+                <button id="logout-user-btn" class="logout-user-btn">Logout</button>
+            </div>
+            <button id="login-register-btn" class="login-register-btn">
+                <span class="user-icon">👤</span>
+                <span class="btn-text">Login / Register</span>
+            </button>
+        </div>
+
+        <!-- Navigation Menu -->
+        <div class="nav-menu">
+            <button id="nav-home" class="nav-btn active">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">Home</span>
+            </button>
+            <button id="nav-leaderboard" class="nav-btn">
+                <span class="nav-icon">🏆</span>
+                <span class="nav-text">Ranking</span>
+            </button>
+            <button id="nav-achievements" class="nav-btn">
+                <span class="nav-icon">⭐</span>
+                <span class="nav-text">Logros</span>
+            </button>
+            <button id="nav-profile" class="nav-btn">
+                <span class="nav-icon">👤</span>
+                <span class="nav-text">Perfil</span>
+            </button>
+            <button id="nav-settings" class="nav-btn">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Config</span>
+            </button>
+        </div>
+        
+        <div class="main-container">
+            <!-- Header with title -->
+            <div class="header-section">
+                <div class="title-section">
+                    <h1 class="main-title">
+                        <span class="title-line">
+                            <span class="title-more">The</span>
+                            <span class="title-or">Higher</span>
+                        </span>
+                        <span class="title-line">
+                            <span class="title-less">Notes</span>
+                        </span>
+                    </h1>
+                    <div class="subtitle">GAMES EDITIONS</div>
+                </div>
+            </div>
+            
+            <!-- Game Categories Grid -->
+            <div class="game-categories-section">
+                <div class="categories-grid">
+                    
+                    <!-- Spotify Monthly Listeners - Available -->
+                    <div class="category-card available" data-mode="spotify">
+                        <img src="https://media.glamour.mx/photos/67a02291b30290c5da5f2ef8/16:9/w_2560%2Cc_limit/Billie-Eilish-presentaci%25C3%25B3n-grammys-2025jpg.jpg" alt="Billie Eilish" class="category-photo" style="width:60px;height:60px;border-radius:50%;margin-bottom:8px;object-fit:cover;">
+                        <div class="trending-badge">
+                            <span class="trending-text">🔥 TRENDING</span>
+                        </div>
+                        <div class="category-icon spotify-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.42 1.56-.299.421-1.02.599-1.559.3z"/>
+                            </svg>
+                        </div>
+                        <h3 class="category-title">SPOTIFY MONTHLY LISTENERS</h3>
+                        <p class="category-description">Guess the monthly listeners of the most famous Spotify artists.</p>
+                        <button class="category-btn play-btn" id="play-now-btn">
+                            <span class="btn-text">PLAY NOW</span>
+                            <span class="btn-icon">▶</span>
+                        </button>
+                    </div>
+
+                    <!-- YouTube Subscribers - Available -->
+                    <div class="category-card available" data-mode="youtube">
+                        <img src="https://cdn.hobbyconsolas.com/sites/navi.axelspringer.es/public/media/image/2024/12/mrbeast-4278377.jpg?tf=3840x" alt="MrBeast" class="category-photo" style="width:60px;height:60px;border-radius:50%;margin-bottom:8px;object-fit:cover;">
+                        <div class="trending-badge">
+                            <span class="trending-text">🔥 NEW!</span>
+                        </div>
+                        <div class="category-icon youtube-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                            </svg>
+                        </div>
+                        <h3 class="category-title">YOUTUBERS</h3>
+                        <p class="category-description">Guess who has more subscribers with the most famous YouTubers.</p>
+                        <button class="category-btn play-btn" id="play-youtube-btn">
+                            <span class="btn-text">PLAY NOW</span>
+                            <span class="btn-icon">▶</span>
+                        </button>
+                    </div>
+
+                    <!-- Country Population - Coming Soon -->
+                    <div class="category-card coming-soon" data-mode="countries">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/1/1a/Flag_of_Argentina.svg" alt="Argentina" class="category-photo" style="width:60px;height:60px;border-radius:50%;margin-bottom:8px;object-fit:cover;">
+                        <div class="coming-soon-badge">
+                            <span class="badge-text">COMING SOON</span>
+                        </div>
+                        <div class="category-icon country-icon">
+                            <span class="icon-emoji">🌍</span>
+                        </div>
+                        <h3 class="category-title">POPULATION BY COUNTRY</h3>
+                        <p class="category-description">Guess which country has a higher population. Based on population...</p>
+                        <button class="category-btn disabled-btn" disabled>
+                            <span class="btn-text">COMING SOON</span>
+                        </button>
+                    </div>
+
+                    <!-- Net Worth - Coming Soon -->
+                    <div class="category-card coming-soon" data-mode="networth">
+                        <img src="https://images.axios.com/Ftyt35Vk0Lg4kl-rxC32CN7UnJA=/0x0:4220x2374/1920x1080/2025/07/10/1752108104753.jpg?w=3840" alt="Elon Musk" class="category-photo" style="width:60px;height:60px;border-radius:50%;margin-bottom:8px;object-fit:cover;">
+                        <div class="coming-soon-badge">
+                            <span class="badge-text">COMING SOON</span>
+                        </div>
+                        <div class="category-icon money-icon">
+                            <span class="icon-emoji">💰</span>
+                        </div>
+                        <h3 class="category-title">NET WORTH OF PEOPLE</h3>
+                        <p class="category-description">Who is the richest? Check it out!</p>
+                        <button class="category-btn disabled-btn" disabled>
+                            <span class="btn-text">COMING SOON</span>
+                        </button>
+                    </div>
+
+                    <!-- Movies - Coming Soon -->
+                    <div class="category-card coming-soon" data-mode="movies">
+                        <img src="https://m.media-amazon.com/images/M/MV5BMTMxNTMwODM0NF5BMl5BanBnXkFtZTcwODAyMTk2Mw@@._V1_FMjpg_UX1000_.jpg" alt="Batman" class="category-photo" style="width:60px;height:60px;border-radius:50%;margin-bottom:8px;object-fit:cover;">
+                        <div class="coming-soon-badge">
+                            <span class="badge-text">COMING SOON</span>
+                        </div>
+                        <div class="category-icon movie-icon">
+                            <span class="icon-emoji">🎬</span>
+                        </div>
+                        <h3 class="category-title">MOVIE BOX OFFICE</h3>
+                        <p class="category-description">Guess which movie made more money at the box office.</p>
+                        <button class="category-btn disabled-btn" disabled>
+                            <span class="btn-text">COMING SOON</span>
+                        </button>
+                    </div>
+
+                    <!-- Sports - Coming Soon -->
+                    <div class="category-card coming-soon" data-mode="sports">
+                        <img src="https://assets.goal.com/images/v3/blt1d3dcc63468d4c3b/crop/MM5DCNJTGY5DQNRUHJXG653FHIYTKMZ2GM3Q====/Lionel%20Messi%20Miami%202024.jpg" alt="Messi" class="category-photo" style="width:60px;height:60px;border-radius:50%;margin-bottom:8px;object-fit:cover;">
+                        <div class="coming-soon-badge">
+                            <span class="badge-text">COMING SOON</span>
+                        </div>
+                        <div class="category-icon sports-icon">
+                            <span class="icon-emoji">⚽</span>
+                        </div>
+                        <h3 class="category-title">SPORTS STATS</h3>
+                        <p class="category-description">Compare sports statistics and achievements.</p>
+                        <button class="category-btn disabled-btn" disabled>
+                            <span class="btn-text">COMING SOON</span>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Screen -->
+    <div id="leaderboard-screen" class="screen hidden">
+        <button class="back-btn" onclick="showScreen('start-screen'); setActiveNav('nav-home');">
+            <span class="back-arrow">←</span>
+            <span class="back-text">Back</span>
+        </button>
+        <div class="main-container">
+            <div class="header-section">
+                <div class="title-section">
+                    <h1 class="main-title">
+                        <span class="title-line">
+                            <span class="title-more">🏆</span>
+                            <span class="title-or">Leaderboard</span>
+                        </span>
+                        <span class="title-line">
+                            <span class="title-less">Global</span>
+                        </span>
+                    </h1>
+                </div>
+            </div>
+            
+            <div class="leaderboard-container">
+                <div class="leaderboard-filters">
+                    <button class="filter-btn active" data-filter="global">Global</button>
+                    <button class="filter-btn" data-filter="friends">Friends</button>
+                    <button class="filter-btn" data-filter="country">Country</button>
+                </div>
+                
+                <div class="leaderboard-list" id="leaderboard-list">
+                    <!-- Leaderboard items will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Achievements Screen -->
+    <div id="achievements-screen" class="screen hidden">
+        <button class="back-btn" onclick="showScreen('start-screen'); setActiveNav('nav-home');">
+            <span class="back-arrow">←</span>
+            <span class="back-text">Back</span>
+        </button>
+        <div class="main-container">
+            <div class="header-section">
+                <div class="title-section">
+                    <h1 class="main-title">
+                        <span class="title-line">
+                            <span class="title-more">⭐</span>
+                            <span class="title-or">Achievements</span>
+                        </span>
+                        <span class="title-line">
+                            <span class="title-less">& Medals</span>
+                        </span>
+                    </h1>
+                </div>
+            </div>
+            
+            <div class="achievements-container">
+                <div class="achievements-grid" id="achievements-grid">
+                    <!-- Achievement items will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Screen -->
+    <div id="profile-screen" class="screen hidden">
+        <button class="back-btn" onclick="showScreen('start-screen'); setActiveNav('nav-home');">
+            <span class="back-arrow">←</span>
+            <span class="back-text">Back</span>
+        </button>
+        <div class="main-container">
+            <div class="header-section">
+                <div class="title-section">
+                    <h1 class="main-title">
+                        <span class="title-line">
+                            <span class="title-more">👤</span>
+                            <span class="title-or">Profile</span>
+                        </span>
+                        <span class="title-line">
+                            <span class="title-less">Personal</span>
+                        </span>
+                    </h1>
+                </div>
+            </div>
+            
+            <div class="profile-container">
+                <div class="profile-card">
+                    <div class="profile-avatar">
+                        <div class="avatar-circle" id="user-avatar">
+                            <img id="avatar-img" src="" alt="Avatar" style="display: none; width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+                            <span id="avatar-emoji">🎵</span>
+                        </div>
+                        <button class="avatar-upload-btn" onclick="document.getElementById('avatar-input').click()">
+                            📷 Change Photo
+                        </button>
+                        <input type="file" id="avatar-input" accept="image/*" style="display: none;" onchange="handleAvatarUpload(event)">
+                    </div>
+                    <div class="profile-info">
+                        <h2 class="profile-name" id="profile-name">Gian</h2>
+                        <p class="profile-level">Nivel 15 • Argentina 🇦🇷</p>
+                    </div>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-value" id="total-score">2,450</div>
+                        <div class="stat-label">Puntuación Total</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="games-played">23</div>
+                        <div class="stat-label">Juegos Jugados</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="wins">18</div>
+                        <div class="stat-label">Victorias</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="accuracy">78%</div>
+                        <div class="stat-label">Precisión</div>
+                    </div>
+                </div>
+                
+                <div class="progress-container">
+                    <h3 class="progress-title">🎮 Progreso por Modo</h3>
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span>Spotify</span>
+                            <span>12/15</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill spotify-progress" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span>YouTube</span>
+                            <span>6/15</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill youtube-progress" style="width: 40%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settings-screen" class="screen hidden">
+        <button class="back-btn" onclick="showScreen('start-screen'); setActiveNav('nav-home');">
+            <span class="back-arrow">←</span>
+            <span class="back-text">Back</span>
+        </button>
+        <div class="main-container">
+            <div class="header-section">
+                <div class="title-section">
+                    <h1 class="main-title">
+                        <span class="title-line">
+                            <span class="title-more">⚙️</span>
+                            <span class="title-or">Settings</span>
+                        </span>
+                        <span class="title-line">
+                            <span class="title-less">Settings</span>
+                        </span>
+                    </h1>
+                </div>
+            </div>
+            
+            <div class="settings-containe
+                <div class="settings-group>
+                    <h3 class="settings-group-title"></h3>
+                </div>
+                
+                <div class="settings-group">
+                    <h3 class="settings-group-title">🔊 Audio</h3>
+                    <div class="setting-item">
+                        <span class="setting-label">Sound Effects</span>
+                        <div class="toggle-switch active" id="sound-toggle">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <span class="setting-label">Background Music</span>
+                        <div class="toggle-switch" id="music-toggle">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <h3 class="settings-group-title">🔔 Notifications</h3>
+                    <div class="setting-item">
+                        <span class="setting-label">Push Notifications</span>
+                        <div class="toggle-switch active" id="notifications-toggle">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <h3 class="settings-group-title">🔒 Privacy</h3>
+                    <div class="setting-item">
+                        <span class="setting-label">Public Profile</span>
+                        <div class="toggle-switch" id="public-profile-toggle">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <span class="setting-label">Show Statistics</span>
+                        <div class="toggle-switch active" id="show-stats-toggle">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <h3 class="settings-group-title">🖼️ Branding</h3>
+                    <div class="setting-item">
+                        <span class="setting-label">Custom Logo</span>
+                        <button class="logo-upload-btn" onclick="document.getElementById('logo-input').click()">
+                            📁 Upload Logo
+                        </button>
+                        <input type="file" id="logo-input" accept="image/*" style="display: none;" onchange="handleLogoUpload(event)">
+                    </div>
+                    <div class="setting-item">
+                        <span class="setting-label">Quick Text Logo</span>
+                        <div class="text-logo-controls">
+                            <input type="text" id="text-logo-input" placeholder="Enter 1-3 letters" maxlength="3" class="text-logo-input">
+                            <button class="create-logo-btn" onclick="createQuickTextLogo()">Create</button>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <span class="setting-label">Reset Logo</span>
+                        <button class="reset-logo-btn" onclick="resetLogoToDefault()">
+                            🔄 Reset to Default
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Screen -->
+    <div id="auth-screen" class="auth-screen hidden">
+        <div class="auth-card">
+            <button id="auth-back-btn" class="auth-back-btn" title="Back to game modes">
+                <span class="back-arrow">←</span>
+                <span class="back-text">Back</span>
+            </button>
+            <h2 class="auth-title">Welcome</h2>
+            <p class="auth-sub">Create an account or log in to play</p>
+            <div class="auth-form">
+                <input id="auth-username" class="auth-input" type="text" placeholder="Username" autocomplete="username">
+                <input id="auth-password" class="auth-input" type="password" placeholder="Password" autocomplete="current-password">
+            </div>
+            <div class="auth-actions">
+                <button id="auth-register-btn" class="auth-btn primary">Register</button>
+                <button id="auth-login-btn" class="auth-btn">Login</button>
+            </div>
+            <p id="auth-message" class="auth-message"></p>
+        </div>
+    </div>
+    <main class="game-container">
+        <button id="backToMainBtn" onclick="showScreen('start-screen'); hideGame();">
+            ← Back
+        </button>
+        <h1 class="title">The Higher Notes</h1>
+        <div class="scores">
+            <h2 id="scoreText" class="score-text">Score: 0</h2>
+            <h2 id="highScoreText" class="score-text">Highscore: 0</h2>
+            <h2 id="userText" class="score-text user-score">
+                <div class="user-avatar-small" id="game-user-avatar">
+                    <img id="game-avatar-img" src="" alt="Avatar" style="display: none;">
+                    <span id="game-avatar-emoji">🎵</span>
+                </div>
+                <span id="user-name-text">User: -</span>
+            </h2>
+        </div>
+        <div class="cards-container">
+            <div id="artist1-card" class="artist-card">
+                <img id="artist-img1" class="artist-img" src="" alt="Artista 1">
+                <h3 id="artist-name1" class="artist-name"></h3>
+                <div class="artist-stats">
+                    <p class="artist-question-text">has</p>
+                    <p id="stat-value1" class="stat-value"></p>
+                    <p class="artist-question-text" id="stat-label1">monthly listeners</p>
+                </div>
+            </div>
+            <div class="vs-divider">VS</div>
+            <div id="artist2-card" class="artist-card">
+                <img id="artist-img2" class="artist-img" src="" alt="Artista 2">
+                <h3 id="artist-name2" class="artist-name"></h3>
+                <div id="artist2-question" class="artist2-state">
+                    <p class="artist-question-text">has</p>
+                    <p class="artist-question-text" id="stat-label2-question">monthly listeners</p>
+                    <div class="buttons">
+                        <button id="more-btn" class="more-btn">
+                            <span class="btn-text">Higher</span>
+                            <span class="btn-icon">▲</span>
+                        </button>
+                        <button id="less-btn" class="less-btn">
+                            <span class="btn-text">Lower</span>
+                            <span class="btn-icon">▼</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="artist2-stats" class="artist2-state hidden">
+                    <div class="artist-stats">
+                        <p class="artist-question-text">has</p>
+                        <p id="stat-value2" class="stat-value"></p>
+                        <p class="artist-question-text" id="stat-label2-stats">monthly listeners</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="feedback-overlay" class="feedback-overlay">
+        </div>
+    </main>
+    <div id="end-screen" class="end-screen hidden">
+        <div id="end-screen-gif" class="end-screen-gif"></div>
+        <div class="overlay"></div>
+        <div class="end-content">
+            <h2 id="end-screen-message"></h2>
+            <p id="your-score-text"></p>
+            <p id="your-highscore-text"></p>
+            <button id="play-again-btn" class="play-again-btn">Play Again </button>
+        </div>
+    </div>
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getFirestore, collection, addDoc, getDocs, query, orderBy, doc, setDoc, getDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBkXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", // Necesitas configurar esto
+            authDomain: "your-project.firebaseapp.com",
+            projectId: "your-project-id",
+            storageBucket: "your-project.appspot.com",
+            messagingSenderId: "123456789",
+            appId: "1:123456789:web:abcdefghijklmnop"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Make Firebase functions globally available
+        window.firebaseDB = db;
+        window.firebaseCollection = collection;
+        window.firebaseAddDoc = addDoc;
+        window.firebaseGetDocs = getDocs;
+        window.firebaseQuery = query;
+        window.firebaseOrderBy = orderBy;
+        window.firebaseDoc = doc;
+        window.firebaseSetDoc = setDoc;
+        window.firebaseGetDoc = getDoc;
+    </script>
+    
+    <!-- Music Player -->
+    <div class="music-player" id="music-player">
+        <div class="music-info">
+            <div class="music-cover">
+                <img src="https://via.placeholder.com/40x40/1DB954/ffffff?text=♪" alt="Music Cover" class="cover-image">
+            </div>
+            <div class="music-details">
+                <div class="music-title">Chill Lofi Beats</div>
+                <div class="music-artist">Background Music</div>
+            </div>
+        </div>
+        <div class="music-controls">
+            <button class="music-btn" id="music-prev" title="Previous">⏮️</button>
+            <button class="music-btn" id="music-play-pause" title="Play">▶️</button>
+            <button class="music-btn" id="music-next" title="Next">⏭️</button>
+        </div>
+    </div>
+
+    <script src="background3d.js"></script>
+    <script src="background-music.js"></script>
+    <script src="logo-manager.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

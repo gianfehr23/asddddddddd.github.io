@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Higher Notes - React Version</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- React and ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    
+    <!-- Framer Motion -->
+    <script src="https://unpkg.com/framer-motion@10/dist/framer-motion.js"></script>
+    
+    <!-- Lucide React Icons -->
+    <script src="https://unpkg.com/lucide-react@latest/dist/umd/lucide-react.js"></script>
+    
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+        /* Custom Tailwind config */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #1DB954 0%, #FF0000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1DB954 0%, #FF0000 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(29, 185, 84, 0.3);
+        }
+        
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 min-h-screen">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { motion } = window.Motion || {};
+        const { Play, Trophy, Users, Star } = window.LucideReact || {};
+
+        function App() {
+            const gameModes = [
+                {
+                    id: 'spotify',
+                    title: 'SPOTIFY MONTHLY LISTENERS',
+                    description: 'Guess the monthly listeners of the most famous Spotify artists.',
+                    image: 'https://media.glamour.mx/photos/67a02291b30290c5da5f2ef8/16:9/w_2560%2Cc_limit/Billie-Eilish-presentaci%25C3%25B3n-grammys-2025jpg.jpg',
+                    badge: '🔥 TRENDING',
+                    available: true,
+                },
+                {
+                    id: 'youtube',
+                    title: 'YOUTUBERS',
+                    description: 'Guess who has more subscribers with the most famous YouTubers.',
+                    image: 'https://cdn.hobbyconsolas.com/sites/navi.axelspringer.es/public/media/image/2024/12/mrbeast-4278377.jpg?tf=3840x',
+                    badge: '🔥 NEW!',
+                    available: true,
+                },
+                {
+                    id: 'countries',
+                    title: 'POPULATION BY COUNTRY',
+                    description: 'Guess which country has a higher population.',
+                    image: 'https://upload.wikimedia.org/wikipedia/commons/1/1a/Flag_of_Argentina.svg',
+                    badge: 'COMING SOON',
+                    available: false,
+                },
+                {
+                    id: 'networth',
+                    title: 'NET WORTH OF PEOPLE',
+                    description: 'Who is the richest? Check it out!',
+                    image: 'https://images.axios.com/Ftyt35Vk0Lg4kl-rxC32CN7UnJA=/0x0:4220x2374/1920x1080/2025/07/10/1752108104753.jpg?w=3840',
+                    badge: 'COMING SOON',
+                    available: false,
+                },
+            ];
+
+            const handlePlayMode = (mode) => {
+                alert(`¡Próximamente jugarás ${mode.title}!`);
+            };
+
+            // Fallback components if Framer Motion doesn't load
+            const MotionDiv = motion?.div || 'div';
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
+                    {/* Header */}
+                    <header className="fixed top-0 left-0 right-0 z-50 bg-black bg-opacity-20 backdrop-blur-md border-b border-white border-opacity-10">
+                        <div className="container mx-auto px-4">
+                            <div className="flex items-center justify-between h-16">
+                                <div className="flex items-center space-x-2">
+                                    <div className="w-8 h-8 bg-gradient-to-r from-green-500 to-red-500 rounded-lg flex items-center justify-center">
+                                        <span className="text-white font-bold text-sm">TH</span>
+                                    </div>
+                                    <span className="text-xl font-bold text-white">The Higher Notes</span>
+                                </div>
+                                <div className="flex items-center space-x-4">
+                                    <button className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors">
+                                        Iniciar Sesión
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+
+                    {/* Main Content */}
+                    <main className="pt-20 pb-10">
+                        <div className="container mx-auto px-4 max-w-7xl">
+                            {/* Hero Section */}
+                            <MotionDiv 
+                                className="text-center mb-12"
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.8 }}
+                            >
+                                <h1 className="text-6xl md:text-8xl font-bold mb-6">
+                                    <span className="text-gradient">
+                                        The
+                                    </span>
+                                    <br />
+                                    <span className="text-gradient">
+                                        Higher Notes
+                                    </span>
+                                </h1>
+                                
+                                <p className="text-xl md:text-2xl text-gray-300 tracking-wider">
+                                    GAMES EDITION
+                                </p>
+
+                                <div className="flex flex-wrap justify-center gap-4 mt-8">
+                                    <button className="flex items-center gap-2 px-6 py-3 btn-ghost text-white rounded-lg">
+                                        {Trophy && <Trophy className="w-5 h-5" />}
+                                        <span>Ranking</span>
+                                    </button>
+                                    <button className="flex items-center gap-2 px-6 py-3 btn-ghost text-white rounded-lg">
+                                        {Star && <Star className="w-5 h-5" />}
+                                        <span>Logros</span>
+                                    </button>
+                                    <button className="flex items-center gap-2 px-6 py-3 btn-ghost text-white rounded-lg">
+                                        {Users && <Users className="w-5 h-5" />}
+                                        <span>Amigos</span>
+                                    </button>
+                                </div>
+                            </MotionDiv>
+
+                            {/* Game Modes */}
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                                {gameModes.map((mode, index) => (
+                                    <MotionDiv
+                                        key={mode.id}
+                                        initial={{ opacity: 0, y: 50 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        transition={{ delay: index * 0.1, duration: 0.6 }}
+                                        whileHover={{ y: -8, scale: 1.02 }}
+                                        className={`
+                                            relative p-6 rounded-2xl border-2 cursor-pointer transition-all duration-300
+                                            ${mode.available 
+                                                ? 'glass-card hover:border-green-500 hover:border-opacity-60 hover:shadow-2xl' 
+                                                : 'bg-white bg-opacity-5 border-white border-opacity-10 opacity-70 cursor-not-allowed'
+                                            }
+                                        `}
+                                        onClick={mode.available ? () => handlePlayMode(mode) : undefined}
+                                    >
+                                        {/* Badge */}
+                                        <div className={`
+                                            absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-bold text-white
+                                            ${mode.available ? 'btn-primary' : 'bg-gray-500'}
+                                        `}>
+                                            {mode.badge}
+                                        </div>
+
+                                        {/* Profile Image */}
+                                        <div className="w-16 h-16 rounded-full overflow-hidden mb-4 mx-auto border-2 border-white border-opacity-20">
+                                            <img 
+                                                src={mode.image} 
+                                                alt={mode.title}
+                                                className="w-full h-full object-cover"
+                                            />
+                                        </div>
+
+                                        {/* Title */}
+                                        <h3 className="text-lg font-bold text-center mb-3 text-white">
+                                            {mode.title}
+                                        </h3>
+
+                                        {/* Description */}
+                                        <p className="text-gray-300 text-sm text-center mb-6 leading-relaxed">
+                                            {mode.description}
+                                        </p>
+
+                                        {/* Action Button */}
+                                        <button
+                                            className={`
+                                                w-full py-3 px-6 rounded-lg font-semibold transition-all duration-300
+                                                flex items-center justify-center gap-2
+                                                ${mode.available 
+                                                    ? 'btn-primary text-white' 
+                                                    : 'bg-gray-600 text-gray-400 cursor-not-allowed'
+                                                }
+                                            `}
+                                            disabled={!mode.available}
+                                        >
+                                            {mode.available ? (
+                                                <>
+                                                    {Play && <Play className="w-5 h-5" />}
+                                                    <span>JUGAR AHORA</span>
+                                                </>
+                                            ) : (
+                                                <span>PRÓXIMAMENTE</span>
+                                            )}
+                                        </button>
+                                    </MotionDiv>
+                                ))}
+                            </div>
+
+                            {/* Call to Action */}
+                            <MotionDiv 
+                                className="text-center mt-16"
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                transition={{ delay: 0.8 }}
+                            >
+                                <div className="glass-card p-8 rounded-2xl max-w-2xl mx-auto">
+                                    {Users && <Users className="w-16 h-16 text-green-400 mx-auto mb-4" />}
+                                    <h3 className="text-2xl font-bold mb-4 text-white">
+                                        ¡Únete a la Comunidad!
+                                    </h3>
+                                    <p className="text-gray-300 mb-6">
+                                        Crea tu cuenta para competir en rankings globales, desbloquear logros 
+                                        y desafiar a tus amigos.
+                                    </p>
+                                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                                        <button className="flex items-center gap-2 justify-center px-6 py-3 btn-primary text-white rounded-lg">
+                                            {Play && <Play className="w-5 h-5" />}
+                                            <span>Crear Cuenta</span>
+                                        </button>
+                                        <button className="px-6 py-3 btn-ghost text-white rounded-lg">
+                                            Jugar como Invitado
+                                        </button>
+                                    </div>
+                                </div>
+                            </MotionDiv>
+                        </div>
+                    </main>
+                </div>
+            );
+        }
+
+        // Render the app
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

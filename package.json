@@ -1,0 +1,70 @@
+{
+  "name": "the-higher-notes",
+  "version": "2.0.0",
+  "description": "The Higher Notes - Modern Game with React and Vanilla JS versions",
+  "main": "index.html",
+  "scripts": {
+    "start": "echo 'Abre index.html para la versión original o index-react.html para la versión React' && start index.html",
+    "react": "start index-react.html",
+    "original": "start index.html",
+    "serve": "python -m http.server 8000 || php -S localhost:8000 || echo 'Abre los archivos HTML directamente en el navegador'"
+  },
+  "repository": {
+    "type": "git",
+    "url": "local"
+  },
+  "keywords": [
+    "game", 
+    "higher-lower", 
+    "spotify", 
+    "youtube", 
+    "react", 
+    "vanilla-js",
+    "music",
+    "guessing-game"
+  ],
+  "author": "Gian",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "files": [
+    "index.html",
+    "index-react.html",
+    "script.js",
+    "style.css",
+    "images/",
+    "sounds/",
+    "README.md"
+  ],
+  "config": {
+    "versions": {
+      "original": "index.html - Versión original con JavaScript vanilla",
+      "react": "index-react.html - Versión moderna con React + Tailwind CSS"
+    },
+    "features": {
+      "original": [
+        "Juego completo funcional",
+        "Efectos 3D y glassmorphism", 
+        "Sonidos y animaciones",
+        "Responsive design"
+      ],
+      "react": [
+        "React 18 + Hooks",
+        "Tailwind CSS",
+        "Componentes modernos",
+        "Preparado para funcionalidades avanzadas"
+      ]
+    }
+  },
+  "devDependencies": {},
+  "dependencies": {},
+  "optionalDependencies": {
+    "note": "Las dependencias se cargan via CDN en los archivos HTML"
+  }
+}
